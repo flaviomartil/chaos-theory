@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "environment_allowlist": ["local", "test", "sandbox"],
+  "targets": [
+    {
+      "id": "ingest-api",
+      "endpoint": "http://127.0.0.1:18080/ingest",
+      "environment": "local",
+      "dependency_risk": 0.62
+    },
+    {
+      "id": "worker-pool-a",
+      "endpoint": "local://worker-pool-a",
+      "environment": "local",
+      "dependency_risk": 0.78
+    },
+    {
+      "id": "fallback-queue",
+      "endpoint": "mem://fallback-queue",
+      "environment": "local",
+      "dependency_risk": 0.45
+    },
+    {
+      "id": "mock-dep-rpc",
+      "endpoint": "http://localhost:18099/rpc",
+      "environment": "test",
+      "dependency_risk": 0.92
+    }
+  ]
+}

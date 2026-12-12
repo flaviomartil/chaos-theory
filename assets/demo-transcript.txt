@@ -1,0 +1,41 @@
+$ chaos --no-color doctor
+Chaos Theory Doctor v0.1.0 — All systems nominal (for now).
+  Python    : 3.11.18
+  Workspace : C:\Users\himan\AppData\Local\Temp\tmpp375jknm
+  Event DB  : C:\Users\himan\AppData\Local\Temp\tmpp375jknm\.chaos_theory\chaos_events.db
+  Lease     : none (clean)
+  Last Run  : none yet
+  Envelope  : read-only default, local/test allowlist, typed bounded faults
+
+$ chaos --no-color inventory
+Storm Forecast Inventory: 6 allowlisted, 0 blocked
+  [ALLOW] ingest-api       env=local  risk=0.62 endpoint=http://127.0.0.1:18080/ingest
+  [ALLOW] task-router      env=local  risk=0.71 endpoint=local://task-router
+  [ALLOW] worker-pool-a    env=local  risk=0.78 endpoint=local://worker-pool-a
+  [ALLOW] worker-pool-b    env=local  risk=0.68 endpoint=local://worker-pool-b
+  [ALLOW] fallback-queue   env=local  risk=0.45 endpoint=mem://fallback-queue
+  [ALLOW] mock-dep-rpc     env=test   risk=0.92 endpoint=http://localhost:18099/rpc
+
+$ chaos --no-color demo --verbose
+CHAOS THEORY // Safety-Envelope & Recovery Trace
+Break your system before reality does.
+
+  Run ID        : run-5207cc12b9
+  Status        : PASSED
+  Target        : mock-dep-rpc  |  Fault: rpc_latency
+  Detection Lag : 121.13 ms
+  MTTR          : 289.07 ms
+  Blast Radius  : ingest-api, mock-dep-rpc, worker-pool-a
+  Steady State  : YES  |  Residual Faults: 0
+  Guardrail     : TRIPPED — Guardrail auto-abort tripped on ingest-api: latency=1214.2ms, error_rate=0.2871.
+  Watchdog      : ARMED (triggered=False)
+  Digest        : 561dad2e9a088dd6...
+
+Event Trace (7 events):
+  [FORECAST ] inventory_complete: Discovered 6 allowlisted local/test components; blocked 0 unsafe targets.
+  [FORECAST ] steady_state_captured: Baseline steady-state invariants captured for mock-dep-rpc.
+  [INJECT   ] lease_and_watchdog_armed: Acquired lease lease-d9163f22ba and armed 2500ms out-of-band watchdog.
+  [INJECT   ] fault_injected: Injected bounded rpc_latency (intensity=1650.0) on mock-dep-rpc.
+  [INJECT   ] guardrail_tripped: Guardrail auto-abort tripped on ingest-api: latency=1214.2ms, error_rate=0.2871.
+  [RECOVER  ] fallback_activated: Cleared 1 active fault(s) and rerouted 18 queued task(s) to fallback-queue.
+  [AFTERMATH] steady_state_verified: Aftermath check: steady_state_restored=YES, residual_faults=0, MTTR=289.07ms.

@@ -1,0 +1,25 @@
+{
+  "name": "chaos-theory",
+  "displayName": "Chaos Theory",
+  "version": "0.1.0",
+  "description": "Break your system before reality does. Bounded neurosymbolic chaos engineering, safety-bubble fault injection, and recovery trace analysis.",
+  "author": {
+    "name": "Himanshu Tripathi",
+    "url": "https://github.com/himanshu5trpth"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/himanshu5trpth/chaos-theory",
+  "repository": "https://github.com/himanshu5trpth/chaos-theory",
+  "command": "chaos",
+  "slashCommand": "/chaos",
+  "skills": [
+    "skills/chaos",
+    "skills/chaos-theory"
+  ],
+  "mcpServers": {
+    "chaos-theory": {
+      "command": "python",
+      "args": ["-m", "chaos_cli", "mcp"]
+    }
+  }
+}

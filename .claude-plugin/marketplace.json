@@ -1,0 +1,16 @@
+{
+  "name": "chaos-theory-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi",
+    "url": "https://github.com/himanshu5trpth"
+  },
+  "plugins": [
+    {
+      "name": "chaos-theory",
+      "source": "./",
+      "description": "Break your system before reality does. Bounded neurosymbolic chaos engineering and recovery trace verification.",
+      "version": "0.1.0",
+      "category": "testing"
+    }
+  ]
+}

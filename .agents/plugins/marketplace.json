@@ -1,0 +1,17 @@
+{
+  "name": "chaos-theory-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi",
+    "url": "https://github.com/himanshu5trpth"
+  },
+  "plugins": [
+    {
+      "name": "chaos-theory",
+      "source": "./",
+      "displayName": "Chaos Theory",
+      "description": "Break your system before reality does. Bounded local chaos engineering with safety bubbles, watchdogs, and recovery dossiers.",
+      "version": "0.1.0",
+      "skills": ["skills/chaos", "skills/chaos-theory"]
+    }
+  ]
+}
